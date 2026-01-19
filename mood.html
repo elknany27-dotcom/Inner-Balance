@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inner Balance - Mood</title>
+<!---start style-->
+    <style>
+        :root {
+            --bg: #f9f8f6;
+            --secondary: #efe9e3;
+            --card-color: #d9cfc7;
+            --accent: #c9b59c;
+            --text: #4a4a4a;
+            --danger: #a94442;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Unified Nav & Footer */
+        nav, footer {
+            background-color: var(--accent);
+            color: white;
+            padding: 0 5%;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+        nav a { color: white; text-decoration: none; font-weight: bold; margin-left: 15px; font-size: 14px; }
+        footer p { font-size: 14px; }
+
+        main {
+            flex: 1;
+            display: flex;
+            padding: 40px;
+            gap: 50px;
+            align-items: center;
+        }
+
+        /* العمود الشمال (الكارد الغامق) */
+        .left-col {
+            flex: 1.5;
+            display: flex;
+            justify-content: center;
+        }
+
+        .input-card {
+            background-color: var(--accent);
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .input-card h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        /* تنسيق أزرار المود */
+        .mood-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .mood-btn {
+            background-color: var(--secondary);
+            color: var(--text);
+            border: none;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mood-btn span { font-size: 2rem; }
+
+        .mood-btn:hover {
+            background-color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* العمود اليمين (التاريخ) */
+        .right-col {
+            flex: 1; 
+            height: 70vh;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        .right-col h2 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .mood-item {
+            background-color: var(--secondary);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .delete-btn {
+            color: var(--danger);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            main { flex-direction: column; overflow-y: auto; }
+            .left-col, .right-col { width: 100%; flex: none; }
+        }
+        footer {
+  background-color: var(--accent);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  color: white;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+footer a {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+    </style>
+<!---end style-->
+</head>
+<body>
+<!---start nav-->
+  <nav>
+    <div class="logo">Inner Balance</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="thoughts.html">Thoughts</a>
+        <a href="mood.html">Mood</a>
+    </div>
+  </nav>
+<!---end nav-->
+
+<!---start main-->
+<main>
+    <section class="left-col">
+        <div class="card input-card">
+            <h2>How are you feeling?</h2>
+            <div class="mood-options">
+                <button class="mood-btn" onclick="quickSaveMood('Happy 😊')">
+                    <span>😊</span> Happy
+                </button>
+                <button class="mood-btn" onclick="quickSaveMood('Calm 😌')">
+                    <span>😌</span> Calm
+                </button>
+                <button class="mood-btn" onclick="quickSaveMood('Tired 😴')">
+                    <span>😴</span> Tired
+                </button>
+                <button class="mood-btn" onclick="quickSaveMood('Sad 😔')">
+                    <span>😔</span> Sad
+                </button>
+            </div>
+            <p style="color: white; margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">Click an emoji to save instantly</p>
+        </div>
+    </section>
+
+    <section class="right-col">
+        <h2>Mood History</h2>
+        <div id="moodList"></div>
+    </section>
+</main>
+<!---end main-->
+
+
+<!---start footer-->
+<footer>
+  <p>Designed & Developed By Nada Elknany</p>
+  <a href="https://www.linkedin.com/in/nada-elknany-476491288" target="_blank">
+    LinkedIn
+  </a>
+</footer>
+<!---end Footer-->
+
+<!--start script-->
+<script>
+    function getCurrentUserEmail() {
+        const user = JSON.parse(localStorage.getItem('userAccount'));
+        return user ? user.email : 'guest';
+    }
+
+    // دالة الحفظ التلقائي بمجرد الضغط
+    function quickSaveMood(moodValue) {
+        const email = getCurrentUserEmail();
+        let userMoods = JSON.parse(localStorage.getItem('mood_' + email)) || [];
+        
+        // إضافة الوقت الحالي مع المود عشان تعرفي سجلتيه إمتى
+        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const entry = moodValue + " at " + time;
+        
+        userMoods.push(entry);
+        localStorage.setItem('mood_' + email, JSON.stringify(userMoods));
+
+        loadMoods(); // تحديث القائمة فوراً
+    }
+
+    function loadMoods() {
+        const email = getCurrentUserEmail();
+        const listDiv = document.getElementById('moodList');
+        listDiv.innerHTML = '';
+        const allMoods = JSON.parse(localStorage.getItem('mood_' + email)) || [];
+
+        allMoods.slice().reverse().forEach((m, index) => {
+            const originalIndex = allMoods.length - 1 - index;
+            const div = document.createElement('div');
+            div.className = 'mood-item';
+            div.innerHTML = `
+                <span>${m}</span>
+                <button class="delete-btn" onclick="deleteMood(${originalIndex})">Delete</button>
+            `;
+            listDiv.appendChild(div);
+        });
+    }
+
+    function deleteMood(index) {
+        const email = getCurrentUserEmail();
+        let userMoods = JSON.parse(localStorage.getItem('mood_' + email)) || [];
+        userMoods.splice(index, 1);
+        localStorage.setItem('mood_' + email, JSON.stringify(userMoods));
+        loadMoods();
+    }
+
+    window.onload = loadMoods;
+</script>
+<script src="script.js"></script>
+<!--end script-->
+</body>
+</html>
